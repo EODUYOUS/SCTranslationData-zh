@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T17:07:30.694Z",
+  "updatedAt": "2026-12-12T17:12:31.307Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -109550,7 +109550,7 @@
       "translator": "ミナカゼ",
       "ownerGithubId": 105036311,
       "ownerGithubLogin": "minakaze-0722",
-      "updatedAt": "2026-12-12T17:03:45.294Z"
+      "updatedAt": "2026-12-12T17:12:31.307Z"
     },
     "special_communications/490290025.json": {
       "infoPath": "special_communications/490290025.json",
@@ -109560,7 +109560,127 @@
       "translator": "ミナカゼ",
       "ownerGithubId": 105036311,
       "ownerGithubLogin": "minakaze-0722",
-      "updatedAt": "2026-12-12T17:03:45.294Z"
+      "updatedAt": "2026-12-12T17:12:31.307Z"
+    },
+    "special_communications/490290002.json": {
+      "infoPath": "special_communications/490290002.json",
+      "storyId": "490290002",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/02_プロデューサーさん お散歩に誘ってくださってありがとうございます_490290002.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-12T17:12:31.307Z"
+    },
+    "special_communications/490290003.json": {
+      "infoPath": "special_communications/490290003.json",
+      "storyId": "490290003",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/03_真乃、寒くないか？_490290003.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-12T17:12:31.307Z"
+    },
+    "special_communications/490290004.json": {
+      "infoPath": "special_communications/490290004.json",
+      "storyId": "490290004",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/04_あれは……灯織か 何を熱心に見ているんだろう？_490290004.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-12T17:12:31.307Z"
+    },
+    "special_communications/490290005.json": {
+      "infoPath": "special_communications/490290005.json",
+      "storyId": "490290005",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/05_灯織、こんなところでごめん でも、クリスマス前にはもう会えなそうだから……_490290005.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-12T17:12:31.307Z"
+    },
+    "special_communications/490290006.json": {
+      "infoPath": "special_communications/490290006.json",
+      "storyId": "490290006",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/06_──なんだか甘い匂いがする！_490290006.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-12T17:12:31.307Z"
+    },
+    "special_communications/490290007.json": {
+      "infoPath": "special_communications/490290007.json",
+      "storyId": "490290007",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/07_２分経ったから……これでいいのかな？ 後は、渋みが出ないようにティーバッグを外して─_490290007.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-12T17:12:31.307Z"
+    },
+    "special_communications/490290056.json": {
+      "infoPath": "special_communications/490290056.json",
+      "storyId": "490290056",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/56_プロデューサーさん、お疲れ様です_490290056.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-12T17:12:31.307Z"
+    },
+    "special_communications/490290057.json": {
+      "infoPath": "special_communications/490290057.json",
+      "storyId": "490290057",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/57_わぁ……！ 可愛い……！_490290057.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-12T17:12:31.307Z"
+    },
+    "special_communications/490290058.json": {
+      "infoPath": "special_communications/490290058.json",
+      "storyId": "490290058",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/58_なるほど～ クリスマスプレゼントのリサーチ_490290058.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-12T17:12:31.307Z"
+    },
+    "special_communications/490290059.json": {
+      "infoPath": "special_communications/490290059.json",
+      "storyId": "490290059",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/59_本当に荷物持ちでよかったんですか……？_490290059.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-12T17:12:31.307Z"
+    },
+    "special_communications/490290060.json": {
+      "infoPath": "special_communications/490290060.json",
+      "storyId": "490290060",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/60_社長……_490290060.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-12T17:12:31.307Z"
+    },
+    "special_communications/490290061.json": {
+      "infoPath": "special_communications/490290061.json",
+      "storyId": "490290061",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/61_社長、あの…… これを──_490290061.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-12T17:12:31.307Z"
     }
   }
 }
