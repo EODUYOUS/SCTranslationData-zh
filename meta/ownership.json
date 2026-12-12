@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T17:03:45.294Z",
+  "updatedAt": "2026-12-12T17:07:30.694Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -79595,32 +79595,32 @@
     "produce_events/200302101.json": {
       "infoPath": "produce_events/200302101.json",
       "storyId": "200302101",
-      "filePath": "ai/story/produce_events/200302101.csv",
-      "source": "ai",
-      "translator": "AI(deepseek-v4.1-flash)",
-      "ownerGithubId": null,
-      "ownerGithubLogin": null,
-      "updatedAt": "2026-12-01T07:54:30.723Z"
+      "filePath": "data/story/八宮めぐる/【寄り道ブラウジング】八宮めぐる/01_──……_200302101.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-12T17:07:30.694Z"
     },
     "produce_events/200302102.json": {
       "infoPath": "produce_events/200302102.json",
       "storyId": "200302102",
-      "filePath": "ai/story/produce_events/200302102.csv",
-      "source": "ai",
-      "translator": "AI(deepseek-v4.1-flash)",
-      "ownerGithubId": null,
-      "ownerGithubLogin": null,
-      "updatedAt": "2026-12-01T07:54:30.723Z"
+      "filePath": "data/story/八宮めぐる/【寄り道ブラウジング】八宮めぐる/02_──うん、台詞も全部合ってるよ_200302102.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-12T17:07:30.694Z"
     },
     "produce_events/200302111.json": {
       "infoPath": "produce_events/200302111.json",
       "storyId": "200302111",
-      "filePath": "ai/story/produce_events/200302111.csv",
-      "source": "ai",
-      "translator": "AI(deepseek-v4.1-flash)",
-      "ownerGithubId": null,
-      "ownerGithubLogin": null,
-      "updatedAt": "2026-12-01T07:54:30.723Z"
+      "filePath": "data/story/八宮めぐる/【寄り道ブラウジング】八宮めぐる/11_おはよう、プロデューサー！_200302111.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-12T17:07:30.694Z"
     },
     "produce_events/200302201.json": {
       "infoPath": "produce_events/200302201.json",
