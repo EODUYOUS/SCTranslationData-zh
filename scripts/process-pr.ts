@@ -470,6 +470,33 @@ async function processSinglePr(
     body: JSON.stringify({ body }),
   });
 
+  // Auto-close any open [CLAIM] issues matching newly merged stories
+  if (decision.claimedStories.length > 0) {
+    try {
+      const mergedInfos = new Set(decision.claimedStories.map((c) => c.infoPath));
+      const openIssues = await ghApi<
+        Array<{ number: number; title: string; pull_request?: unknown }>
+      >(`/repos/${OWNER}/${REPO}/issues?state=open&per_page=100`);
+      for (const issue of openIssues) {
+        if (issue.pull_request) continue;
+        const m = /^\[CLAIM\]\s+(\S+)/i.exec(issue.title.trim());
+        if (!m || !mergedInfos.has(m[1])) continue;
+        await ghApi(`/repos/${OWNER}/${REPO}/issues/${issue.number}/comments`, {
+          method: 'POST',
+          body: JSON.stringify({
+            body: `🎉 剧情 \`${m[1]}\` 的人工译文已通过 PR #${prNumber}（@${prAuthorLogin}）合入主库，本认领自动结束！`,
+          }),
+        });
+        await ghApi(`/repos/${OWNER}/${REPO}/issues/${issue.number}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ state: 'closed' }),
+        });
+      }
+    } catch (err) {
+      console.warn(`[process-pr] Failed to auto-close claim issues after PR #${prNumber}: ${String(err)}`);
+    }
+  }
+
   return 'merged';
 }
 

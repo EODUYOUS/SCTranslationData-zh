@@ -57,6 +57,7 @@ function main(): void {
     <li><a href="./meta/manifest.json">meta/manifest.json</a>（启动热更新校验清单）</li>
     <li><a href="./meta/catalog-status.json">meta/catalog-status.json</a>（全量时序分类与译者状态索引）</li>
     <li><a href="./meta/ownership.json">meta/ownership.json</a>（译者归属保护账本）</li>
+    <li><a href="./meta/claims.json">meta/claims.json</a>（单话认领 / 防撞车活跃锁索引）</li>
     <li><a href="https://github.com/Yiyiko/SCTranslationData-zh">GitHub 主仓库</a> · <a href="https://github.com/Yiyiko/SCTranslationStudio">桌面端工具</a> · <a href="https://github.com/Yiyiko/ShinyColors-zh">网页端汉化插件</a></li>
   </ul>
 </body>

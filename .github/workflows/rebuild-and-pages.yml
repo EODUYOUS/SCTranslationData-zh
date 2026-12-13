@@ -6,6 +6,7 @@ on:
     paths-ignore:
       - 'meta/manifest.json'
       - 'meta/catalog-status.json'
+      - 'meta/claims.json'
   workflow_dispatch:
 
 permissions:
