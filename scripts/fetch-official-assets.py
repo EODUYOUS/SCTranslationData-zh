@@ -54,6 +54,7 @@ IDOLS = [
 
 EXTRA_ICONS = [
     ("idol_91_hazuki.webp", "https://service.sc-viewer.top/custom/images/content/sub_characters/icon_circle_l/901.png"),
+    ("idol_92_shacho.webp", "https://service.sc-viewer.top/custom/images/content/sub_characters/icon_circle_l/902.png"),
     ("idol_801_ruby.webp", "https://service.sc-viewer.top/custom/images/content/characters/icon_circle_l/801.png"),
     ("idol_802_kana.webp", "https://service.sc-viewer.top/custom/images/content/characters/icon_circle_l/802.png"),
     ("idol_803_memcho.webp", "https://service.sc-viewer.top/custom/images/content/characters/icon_circle_l/803.png"),

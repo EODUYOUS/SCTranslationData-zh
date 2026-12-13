@@ -155,10 +155,11 @@ export const OFFICIAL_CHARACTERS: readonly CharacterDef[] = [
   { id: 'haruki', gameCode: '28', unitId: 'cometik', nameJp: '郁田はるき', nameZh: '郁田春希', aliases: ['郁田春希', 'はるき', '春希'], color: '#EAD7A4', order: 28, portraitFile: 'idol_28_haruki.webp' },
   // 283 Staff & Collab
   { id: 'hazuki', gameCode: '91', unitId: 'other', nameJp: '七草はづき', nameZh: '七草叶月', aliases: ['七草叶月', 'はづき', '叶月'], color: '#4ADE80', order: 29, portraitFile: 'idol_91_hazuki.webp' },
-  { id: 'ruby', gameCode: '801', unitId: 'other', nameJp: 'ルビー', nameZh: '露比', aliases: ['露比'], color: '#F472B6', order: 30, portraitFile: 'idol_801_ruby.webp' },
-  { id: 'kana', gameCode: '802', unitId: 'other', nameJp: '有馬かな', nameZh: '有马加奈', aliases: ['有马加奈'], color: '#EF4444', order: 31, portraitFile: 'idol_802_kana.webp' },
-  { id: 'memcho', gameCode: '803', unitId: 'other', nameJp: 'MEMちょ', nameZh: 'MEM啾', aliases: ['MEM啾'], color: '#FACC15', order: 32, portraitFile: 'idol_803_memcho.webp' },
-  { id: 'akane', gameCode: '804', unitId: 'other', nameJp: '黒川あかね', nameZh: '黑川茜', aliases: ['黑川茜'], color: '#6366F1', order: 33, portraitFile: 'idol_804_akane.webp' },
+  { id: 'shacho', gameCode: '92', unitId: 'other', nameJp: '天井努', nameZh: '天井努（社长）', aliases: ['社長', '社长', '天井社長', '天井社长', '天井'], color: '#64748B', order: 30, portraitFile: 'idol_92_shacho.webp' },
+  { id: 'ruby', gameCode: '801', unitId: 'other', nameJp: 'ルビー', nameZh: '露比', aliases: ['露比'], color: '#F472B6', order: 31, portraitFile: 'idol_801_ruby.webp' },
+  { id: 'kana', gameCode: '802', unitId: 'other', nameJp: '有馬かな', nameZh: '有马加奈', aliases: ['有马加奈'], color: '#EF4444', order: 32, portraitFile: 'idol_802_kana.webp' },
+  { id: 'memcho', gameCode: '803', unitId: 'other', nameJp: 'MEMちょ', nameZh: 'MEM啾', aliases: ['MEM啾'], color: '#FACC15', order: 33, portraitFile: 'idol_803_memcho.webp' },
+  { id: 'akane', gameCode: '804', unitId: 'other', nameJp: '黒川あかね', nameZh: '黑川茜', aliases: ['黑川茜'], color: '#6366F1', order: 34, portraitFile: 'idol_804_akane.webp' },
 ];
 
 export function findCharacterByAnyName(raw: string | null | undefined): CharacterDef | null {

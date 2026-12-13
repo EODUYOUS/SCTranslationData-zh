@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "https://shinycolors.idolmaster.jp/ + sc-viewer",
-  "count": 42,
+  "count": 43,
   "files": {
     "idol_01_mano.webp": {
       "path": "assets/portraits/idol_01_mano.webp",
@@ -167,6 +167,11 @@
       "path": "assets/portraits/idol_91_hazuki.webp",
       "sha256": "b1c8375b31067290",
       "bytes": 9648
+    },
+    "idol_92_shacho.webp": {
+      "path": "assets/portraits/idol_92_shacho.webp",
+      "sha256": "9865c60c535a37d5",
+      "bytes": 2076
     },
     "unit_283.webp": {
       "path": "assets/portraits/unit_283.webp",
