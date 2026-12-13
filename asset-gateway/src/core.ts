@@ -334,13 +334,7 @@ export function upsertOverrideEntry(
   if (idx >= 0) {
     list[idx] = mergeTwoEntries(list[idx], entry);
   } else {
-    list.push({
-      ...entry,
-      communications: (entry.communications ?? []).map((c) => ({
-        ...c,
-        jsonPath: normalizeCommPath(c.jsonPath) || c.jsonPath,
-      })),
-    });
+    list.push(mergeTwoEntries({}, entry));
   }
 
   return {

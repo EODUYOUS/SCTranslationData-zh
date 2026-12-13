@@ -425,6 +425,10 @@ async function handleCatalogUpsert(req: Request, env: GatewayEnv): Promise<Respo
   }
 
   let store = await readOverrides(env.ASSETS_BUCKET);
+  const beforeTotal = CATALOG_GROUPS.reduce((sum, g) => sum + store[g].length, 0);
+  const beforeSerialized = JSON.stringify(
+    CATALOG_GROUPS.map((g) => store[g]),
+  );
   let applied = 0;
 
   for (const item of updates) {
@@ -438,15 +442,25 @@ async function handleCatalogUpsert(req: Request, env: GatewayEnv): Promise<Respo
     return errorResponse(400, 'No valid catalog entries found in request');
   }
 
-  await env.ASSETS_BUCKET.put(OVERRIDES_KEY, JSON.stringify(store, null, 2), {
-    httpMetadata: { contentType: 'application/json; charset=utf-8' },
-    customMetadata: { updatedAt: store.updatedAt },
-  });
-
   const totalOverrides = CATALOG_GROUPS.reduce((sum, g) => sum + store[g].length, 0);
+  const added = Math.max(0, totalOverrides - beforeTotal);
+  const afterSerialized = JSON.stringify(
+    CATALOG_GROUPS.map((g) => store[g]),
+  );
+  const changed = afterSerialized !== beforeSerialized;
+
+  if (changed) {
+    await env.ASSETS_BUCKET.put(OVERRIDES_KEY, JSON.stringify(store, null, 2), {
+      httpMetadata: { contentType: 'application/json; charset=utf-8' },
+      customMetadata: { updatedAt: store.updatedAt },
+    });
+  }
+
   return jsonResponse({
     ok: true,
     applied,
+    added,
+    changed,
     totalOverrides,
     updatedAt: store.updatedAt,
   });

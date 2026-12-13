@@ -304,6 +304,38 @@ describe('asset-gateway HTTP handler', () => {
       ctx,
     );
     expect(upsert.status).toBe(200);
+    expect((await upsert.json()) as { added: number; changed: boolean }).toMatchObject({
+      added: 1,
+      changed: true,
+    });
+
+    // Repeat identical upsert reports added=0, changed=false
+    const repeatUpsert = await handleGatewayRequest(
+      new Request('https://assets.283-studio.org/api/catalog/upsert', {
+        method: 'POST',
+        headers: {
+          Authorization: 'Bearer test-token-123',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          group: 'produceIdolEvents',
+          entry: {
+            thumb: 'images/content/idols/icon/1040010990.png',
+            characterId: '1',
+            name: '【自采新卡】櫻木真乃',
+            openAt: 1797000000,
+            communications: [{ name: '第1話', title: 'テスト', jsonPath: 'produce_events/200109901.json' }],
+          },
+        }),
+      }),
+      env,
+      ctx,
+    );
+    expect(repeatUpsert.status).toBe(200);
+    expect((await repeatUpsert.json()) as { added: number; changed: boolean }).toMatchObject({
+      added: 0,
+      changed: false,
+    });
 
     const catResp = await handleGatewayRequest(
       new Request('https://assets.283-studio.org/catalog'),
