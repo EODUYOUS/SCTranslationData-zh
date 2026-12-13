@@ -52,6 +52,14 @@ IDOLS = [
     ("idol_28_haruki.webp", "cometik", "haruki"),
 ]
 
+EXTRA_ICONS = [
+    ("idol_91_hazuki.webp", "https://service.sc-viewer.top/custom/images/content/sub_characters/icon_circle_l/901.png"),
+    ("idol_801_ruby.webp", "https://service.sc-viewer.top/custom/images/content/characters/icon_circle_l/801.png"),
+    ("idol_802_kana.webp", "https://service.sc-viewer.top/custom/images/content/characters/icon_circle_l/802.png"),
+    ("idol_803_memcho.webp", "https://service.sc-viewer.top/custom/images/content/characters/icon_circle_l/803.png"),
+    ("idol_804_akane.webp", "https://service.sc-viewer.top/custom/images/content/characters/icon_circle_l/804.png"),
+]
+
 
 def fetch_to_webp(url: str, dest: str, max_size: tuple[int, int]) -> bool:
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -87,6 +95,12 @@ def main():
             if fetch_to_webp(alt, dest, (320, 320)):
                 ok += 1
                 print(f"  [OK-ALT] {fname}")
+
+    for fname, url in EXTRA_ICONS:
+        dest = os.path.join(OUT_DIR, fname)
+        if fetch_to_webp(url, dest, (320, 320)):
+            ok += 1
+            print(f"  [OK-EXTRA] {fname}")
 
     files = {}
     for fn in sorted(os.listdir(OUT_DIR)):

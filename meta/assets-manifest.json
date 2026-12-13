@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "source": "https://shinycolors.idolmaster.jp/",
-  "count": 37,
+  "source": "https://shinycolors.idolmaster.jp/ + sc-viewer",
+  "count": 42,
   "files": {
     "idol_01_mano.webp": {
       "path": "assets/portraits/idol_01_mano.webp",
@@ -142,6 +142,31 @@
       "path": "assets/portraits/idol_28_haruki.webp",
       "sha256": "a0819c6feceeb20b",
       "bytes": 17388
+    },
+    "idol_801_ruby.webp": {
+      "path": "assets/portraits/idol_801_ruby.webp",
+      "sha256": "aece059b833a3555",
+      "bytes": 11784
+    },
+    "idol_802_kana.webp": {
+      "path": "assets/portraits/idol_802_kana.webp",
+      "sha256": "8b80bbe4d002daaa",
+      "bytes": 10312
+    },
+    "idol_803_memcho.webp": {
+      "path": "assets/portraits/idol_803_memcho.webp",
+      "sha256": "c8ee638d92c1c97a",
+      "bytes": 10406
+    },
+    "idol_804_akane.webp": {
+      "path": "assets/portraits/idol_804_akane.webp",
+      "sha256": "373b4cf7d2636ffa",
+      "bytes": 8454
+    },
+    "idol_91_hazuki.webp": {
+      "path": "assets/portraits/idol_91_hazuki.webp",
+      "sha256": "b1c8375b31067290",
+      "bytes": 9648
     },
     "unit_283.webp": {
       "path": "assets/portraits/unit_283.webp",
