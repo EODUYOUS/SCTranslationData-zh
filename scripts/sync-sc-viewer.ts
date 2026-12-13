@@ -22,8 +22,15 @@ const ROOT = path.resolve(
   '..',
 );
 
-const SC_VIEWER_NAME_API = 'https://service.sc-viewer.top/name';
-const SC_VIEWER_CACHE_BASE = 'https://service.sc-viewer.top/convert/cache';
+const PRIMARY_CATALOG_API =
+  (process.env.SC_ASSET_CATALOG_URL ?? 'https://assets.283-studio.org/catalog').trim();
+const FALLBACK_CATALOG_API = 'https://service.sc-viewer.top/name';
+const PRIMARY_ASSET_BASE = (
+  process.env.SC_ASSET_BASE_URL ?? 'https://assets.283-studio.org/assets'
+)
+  .trim()
+  .replace(/\/+$/, '');
+const FALLBACK_ASSET_BASE = 'https://service.sc-viewer.top/convert/cache';
 
 const UNIT_ID_BY_SCV: Record<string, string> = {
   '1': 'illumination_stars',
@@ -113,16 +120,23 @@ function firstTextSnippet(entries: RawStoryJsonItem[], fallback: string): string
 }
 
 async function tryFetchRawStoryJson(infoPath: string): Promise<RawStoryJsonItem[] | null> {
-  try {
-    const resp = await fetch(`${SC_VIEWER_CACHE_BASE}/json/${infoPath}`, {
-      headers: { 'User-Agent': 'SCTranslationData-zh-Sync/1.2' },
-    });
-    if (!resp.ok) return null;
-    const data = (await resp.json()) as unknown;
-    return Array.isArray(data) && data.length > 0 ? (data as RawStoryJsonItem[]) : null;
-  } catch {
-    return null;
+  const bases =
+    PRIMARY_ASSET_BASE === FALLBACK_ASSET_BASE
+      ? [PRIMARY_ASSET_BASE]
+      : [PRIMARY_ASSET_BASE, FALLBACK_ASSET_BASE];
+  for (const base of bases) {
+    try {
+      const resp = await fetch(`${base}/json/${infoPath}`, {
+        headers: { 'User-Agent': 'SCTranslationData-zh-Sync/1.3 (+https://assets.283-studio.org)' },
+      });
+      if (!resp.ok) continue;
+      const data = (await resp.json()) as unknown;
+      if (Array.isArray(data) && data.length > 0) return data as RawStoryJsonItem[];
+    } catch {
+      // Try next base
+    }
   }
+  return null;
 }
 
 interface ScvComm {
@@ -255,8 +269,16 @@ async function main(): Promise<void> {
   const byInfo = new Map<string, StoryBaseRecord>(baseDoc.stories.map((s) => [s.infoPath, s]));
   const placeholderMap = new Map<string, PlaceholderChapterRecord>();
 
-  console.info(`[sync:sc-viewer] Fetching master catalog from ${SC_VIEWER_NAME_API} ...`);
-  const scv = await fetchJsonWithRetry<ScvCatalogResponse>(SC_VIEWER_NAME_API);
+  console.info(`[sync:sc-viewer] Fetching master catalog from ${PRIMARY_CATALOG_API} ...`);
+  let scv: ScvCatalogResponse;
+  try {
+    scv = await fetchJsonWithRetry<ScvCatalogResponse>(PRIMARY_CATALOG_API);
+  } catch (err) {
+    console.warn(
+      `[sync:sc-viewer] Primary catalog failed (${err instanceof Error ? err.message : String(err)}), falling back to ${FALLBACK_CATALOG_API}`,
+    );
+    scv = await fetchJsonWithRetry<ScvCatalogResponse>(FALLBACK_CATALOG_API);
+  }
 
   let cardCodesAttached = 0;
   let datesFilled = 0;
@@ -469,8 +491,7 @@ async function main(): Promise<void> {
     const tplPath = path.join(ROOT, 'templates', 'story', item.cat, `${item.storyId}.csv`);
     if (fs.existsSync(tplPath)) continue;
     try {
-      const rawUrl = `${SC_VIEWER_CACHE_BASE}/json/${item.infoPath}`;
-      const entries = await fetchJsonWithRetry<RawStoryJsonItem[]>(rawUrl, 1);
+      const entries = await tryFetchRawStoryJson(item.infoPath);
       if (Array.isArray(entries) && entries.length > 0) {
         const blankCsv = exportRawJsonToBlankCsv(entries, item.infoPath, '');
         writeTextUtf8(tplPath, blankCsv);

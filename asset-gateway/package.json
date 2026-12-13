@@ -1,0 +1,21 @@
+{
+  "name": "sc-asset-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "description": "Cloudflare Worker + R2 self-hosted asset gateway for ShinyColors-zh & SC Translation Studio (assets.283-studio.org)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "sync:r2": "node tools/sync-to-r2.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250408.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4",
+    "wrangler": "^4.10.0"
+  }
+}

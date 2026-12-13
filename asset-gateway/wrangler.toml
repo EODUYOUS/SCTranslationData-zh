@@ -1,0 +1,20 @@
+name = "sc-asset-gateway"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+routes = [
+  { pattern = "assets.283-studio.org", custom_domain = true }
+]
+
+[[r2_buckets]]
+binding = "ASSETS_BUCKET"
+bucket_name = "sc-assets"
+
+[vars]
+ALLOW_FALLBACK_ARCHIVE = "true"
+FALLBACK_CUSTOM_BASE = "https://service.sc-viewer.top/custom"
+FALLBACK_CACHE_BASE = "https://service.sc-viewer.top/convert/cache"
+FALLBACK_CATALOG_URL = "https://service.sc-viewer.top/name"
+MAX_UPLOAD_BYTES = "52428800"
+CATALOG_CACHE_TTL_SEC = "1800"
