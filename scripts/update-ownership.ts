@@ -48,6 +48,10 @@ function main(): void {
     }
   }
 
+  for (const removed of decision.removedStories ?? []) {
+    delete ledger.entries[removed.infoPath];
+  }
+
   ledger.updatedAt = nowIso;
   writeTextUtf8(ledgerPath, JSON.stringify(ledger, null, 2) + '\n');
   console.info(

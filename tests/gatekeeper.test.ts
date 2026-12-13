@@ -347,4 +347,90 @@ describe('gatekeeper-check & lint-core', () => {
     expect(warnIssues.some((i) => i.rule === 'text-line-length' && i.severity === 'warning')).toBe(true);
     expect(warnIssues.some((i) => i.rule === 'select-line-length' && i.severity === 'warning')).toBe(true);
   });
+
+  it('allows solo owner self-delete and maintainer delete, while blocking deleting others, legacy, or co-owned stories', () => {
+    const { suggested, catalog, ledger } = makeFixtures();
+    const prevCsv = sampleCsv('produce_events/200109901.json', '译者A');
+    ledger.entries['produce_events/200109901.json'] = {
+      infoPath: 'produce_events/200109901.json',
+      storyId: '200109901',
+      filePath: suggested,
+      source: 'human',
+      translator: '译者A',
+      ownerGithubId: 1001,
+      ownerGithubLogin: 'translatorA',
+      updatedAt: '2026-12-01T00:00:00Z',
+    };
+
+    // 1. Solo owner deleting own story -> auto_merge (self_delete)
+    const selfDel = evaluateSubmission({
+      prAuthorId: 1001,
+      prAuthorLogin: 'translatorA',
+      isMaintainer: false,
+      files: [{ filename: suggested, status: 'removed', previousContent: prevCsv }],
+      catalog,
+      ledger,
+    });
+    expect(selfDel.verdict).toBe('auto_merge');
+    expect(selfDel.removedStories).toHaveLength(1);
+    expect(selfDel.removedStories[0].mode).toBe('self_delete');
+
+    // 2. Another translator trying to delete translatorA's story -> reject
+    const otherDel = evaluateSubmission({
+      prAuthorId: 2002,
+      prAuthorLogin: 'translatorB',
+      isMaintainer: false,
+      files: [{ filename: suggested, status: 'removed', previousContent: prevCsv }],
+      catalog,
+      ledger,
+    });
+    expect(otherDel.verdict).toBe('reject');
+
+    // 3. Story with coOwners cannot be unilaterally deleted by non-maintainer -> reject
+    ledger.entries['produce_events/200109901.json'].coOwners = [
+      { githubId: 3003, login: 'helperC', translator: 'helperC' },
+    ];
+    const coOwnedDel = evaluateSubmission({
+      prAuthorId: 1001,
+      prAuthorLogin: 'translatorA',
+      isMaintainer: false,
+      files: [{ filename: suggested, status: 'removed', previousContent: prevCsv }],
+      catalog,
+      ledger,
+    });
+    expect(coOwnedDel.verdict).toBe('reject');
+
+    // 4. Maintainer can delete any story -> auto_merge (admin_delete)
+    const adminDel = evaluateSubmission({
+      prAuthorId: 361829602,
+      prAuthorLogin: 'Yiyiko',
+      isMaintainer: true,
+      files: [{ filename: suggested, status: 'removed', previousContent: prevCsv }],
+      catalog,
+      ledger,
+    });
+    expect(adminDel.verdict).toBe('auto_merge');
+    expect(adminDel.removedStories[0].mode).toBe('admin_delete');
+
+    // 5. Non-maintainer cannot delete legacy translation -> reject
+    ledger.entries['produce_events/200109901.json'] = {
+      infoPath: 'produce_events/200109901.json',
+      storyId: '200109901',
+      filePath: suggested,
+      source: 'legacy',
+      translator: '老译者',
+      ownerGithubId: null,
+      ownerGithubLogin: null,
+      updatedAt: '2026-12-01T00:00:00Z',
+    };
+    const legacyDel = evaluateSubmission({
+      prAuthorId: 1001,
+      prAuthorLogin: 'translatorA',
+      isMaintainer: false,
+      files: [{ filename: suggested, status: 'removed', previousContent: prevCsv }],
+      catalog,
+      ledger,
+    });
+    expect(legacyDel.verdict).toBe('reject');
+  });
 });

@@ -43,6 +43,13 @@ export interface GatekeeperDecision {
     translator: string;
     mode: 'new_owner' | 'self_update' | 'co_owner_patch';
   }>;
+  removedStories: Array<{
+    infoPath: string;
+    storyId: string;
+    filePath: string;
+    previousTranslator: string;
+    mode: 'self_delete' | 'admin_delete';
+  }>;
 }
 
 export function isAuthorOnAllowlist(
@@ -68,6 +75,7 @@ export function evaluateSubmission(input: GatekeeperInput): GatekeeperDecision {
   const reasons: string[] = [];
   const warnings: string[] = [];
   const claimedStories: GatekeeperDecision['claimedStories'] = [];
+  const removedStories: GatekeeperDecision['removedStories'] = [];
   let needsAdminReview = false;
 
   // 0. Whitelist gate (enforced on cloud side even if someone bypasses desktop client!)
@@ -83,6 +91,7 @@ export function evaluateSubmission(input: GatekeeperInput): GatekeeperDecision {
           ],
           warnings,
           claimedStories,
+          removedStories,
         };
       }
       needsAdminReview = true;
@@ -100,16 +109,83 @@ export function evaluateSubmission(input: GatekeeperInput): GatekeeperDecision {
       reasons: ['PR 未包含任何文件变更'],
       warnings,
       claimedStories,
+      removedStories,
     };
   }
 
   for (const file of input.files) {
     const rel = file.filename.replace(/\\/g, '/');
 
+    // Controlled story retraction (self-delete of solo-owned human translation, or maintainer delete)
+    if (file.status === 'removed') {
+      const isStoryCsv = rel.startsWith(ALLOWED_STORY_PREFIX) && rel.toLowerCase().endsWith('.csv');
+      if (!isStoryCsv) {
+        if (!input.isMaintainer) {
+          reasons.push(`禁止删除非剧情文件：${rel}`);
+        }
+        continue;
+      }
+
+      const prevMeta = file.previousContent ? parseStoryCsvMeta(file.previousContent) : null;
+      const byPathEntry = Object.values(input.ledger.entries).find(
+        (e) => (e.filePath ?? '').replace(/\\/g, '/') === rel,
+      );
+      const targetInfoPath =
+        prevMeta?.infoPath && isStoryPath(prevMeta.infoPath)
+          ? prevMeta.infoPath
+          : byPathEntry?.infoPath ?? null;
+      const existing = targetInfoPath
+        ? input.ledger.entries[targetInfoPath] ?? byPathEntry
+        : byPathEntry;
+      const storyId =
+        existing?.storyId ??
+        (targetInfoPath ? catalogByInfo.get(targetInfoPath)?.storyId : undefined) ??
+        targetInfoPath?.split('/').pop()?.replace(/\.json$/i, '') ??
+        '';
+
+      if (input.isMaintainer) {
+        if (targetInfoPath) {
+          removedStories.push({
+            infoPath: targetInfoPath,
+            storyId,
+            filePath: rel,
+            previousTranslator: existing?.translator ?? prevMeta?.translator ?? '',
+            mode: 'admin_delete',
+          });
+        }
+        continue;
+      }
+
+      const pathMatchesLedger =
+        Boolean(existing?.filePath) && existing!.filePath!.replace(/\\/g, '/') === rel;
+      const isSoloSelfOwned =
+        pathMatchesLedger &&
+        existing!.source === 'human' &&
+        existing!.ownerGithubId !== null &&
+        existing!.ownerGithubId === input.prAuthorId &&
+        (!existing!.coOwners || existing!.coOwners.length === 0);
+
+      if (isSoloSelfOwned && targetInfoPath) {
+        removedStories.push({
+          infoPath: targetInfoPath,
+          storyId,
+          filePath: rel,
+          previousTranslator: existing!.translator,
+          mode: 'self_delete',
+        });
+        continue;
+      }
+
+      reasons.push(
+        `禁止删除他人、历史或含联合署名的译文：${rel}（仅允许撤回本人独立上传的译文，或联系管理员处理）`,
+      );
+      continue;
+    }
+
     // Maintainer bypasses contributor file restrictions while still checking CSV syntax when touching stories
     if (!input.isMaintainer) {
-      if (file.status === 'removed' || file.status === 'renamed') {
-        reasons.push(`禁止删除或重命名已有仓库文件：${rel}`);
+      if (file.status === 'renamed') {
+        reasons.push(`禁止重命名已有仓库文件：${rel}`);
         continue;
       }
       const allowed =
@@ -248,12 +324,12 @@ export function evaluateSubmission(input: GatekeeperInput): GatekeeperDecision {
   }
 
   if (reasons.length > 0) {
-    return { verdict: 'reject', reasons, warnings, claimedStories };
+    return { verdict: 'reject', reasons, warnings, claimedStories, removedStories };
   }
   if (needsAdminReview && !input.isMaintainer) {
-    return { verdict: 'needs_admin_review', reasons, warnings, claimedStories };
+    return { verdict: 'needs_admin_review', reasons, warnings, claimedStories, removedStories };
   }
-  return { verdict: 'auto_merge', reasons, warnings, claimedStories };
+  return { verdict: 'auto_merge', reasons, warnings, claimedStories, removedStories };
 }
 
 // CLI entrypoint used by GitHub Actions submission-gatekeeper.yml

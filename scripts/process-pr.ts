@@ -121,6 +121,10 @@ function applyOwnershipUpdate(
     }
   }
 
+  for (const removed of decision.removedStories) {
+    delete ledger.entries[removed.infoPath];
+  }
+
   ledger.updatedAt = nowIso;
   writeTextUtf8(ledgerPath, JSON.stringify(ledger, null, 2) + '\n');
 }
@@ -239,8 +243,10 @@ async function processSinglePr(
     return 'skipped';
   }
 
-  const allAlreadyIdenticalOnMain = files.every(
-    (f) => f.status !== 'removed' && f.previousContent !== undefined && f.previousContent === f.content,
+  const allAlreadyIdenticalOnMain = files.every((f) =>
+    f.status === 'removed'
+      ? f.previousContent === undefined
+      : f.previousContent !== undefined && f.previousContent === f.content,
   );
   if (allAlreadyIdenticalOnMain) {
     await ghApi(`/repos/${OWNER}/${REPO}/issues/${prNumber}/comments`, {
@@ -351,18 +357,28 @@ async function processSinglePr(
       `[process-pr] PR #${prNumber} squash API returned HTTP ${status} (likely stale fork behind .github/workflows update); switching to trusted CSV fallback commit...`,
     );
 
-    // Safety guard: only ever write validated CSVs under data/story/ or data/dict/
+    // Safety guard: only ever write/remove validated CSVs under data/story/ or data/dict/
     for (const f of files) {
-      if (f.status === 'removed' || !isSafeDataCsvPath(f.filename) || !f.content) {
-        throw new Error(`Refusing fallback write for unsafe or empty path: ${f.filename}`);
+      if (!isSafeDataCsvPath(f.filename)) {
+        throw new Error(`Refusing fallback write for unsafe path: ${f.filename}`);
+      }
+      if (f.status !== 'removed' && !f.content) {
+        throw new Error(`Refusing fallback write for empty path: ${f.filename}`);
       }
     }
 
     git(['pull', 'origin', 'main', '--rebase']);
     for (const f of files) {
       const targetAbs = path.join(ROOT, ...f.filename.split('/'));
-      writeTextUtf8(targetAbs, f.content!);
-      git(['add', '--', f.filename]);
+      if (f.status === 'removed') {
+        if (fs.existsSync(targetAbs)) {
+          fs.rmSync(targetAbs, { force: true });
+        }
+        git(['rm', '--ignore-unmatch', '--', f.filename]);
+      } else {
+        writeTextUtf8(targetAbs, f.content!);
+        git(['add', '--', f.filename]);
+      }
     }
 
     // Resolve contributor display name so GitHub Contributors graph credits them accurately
@@ -420,20 +436,34 @@ async function processSinglePr(
   const claimedList = decision.claimedStories
     .map((c) => `- \`${c.infoPath}\` → \`${c.filePath}\`（译者：${c.translator}，模式：\`${c.mode}\`）`)
     .join('\n');
+  const removedList = decision.removedStories
+    .map(
+      (r) =>
+        `- 🗑️ 已撤回 \`${r.infoPath}\`（删除 \`${r.filePath}\`，原署名：${r.previousTranslator || '未知'}，模式：\`${r.mode}\`）`,
+    )
+    .join('\n');
+  const summaryLines = [claimedList, removedList].filter(Boolean).join('\n');
 
-  const headline = usedFallback
-    ? `## ✅ 门禁全绿，已通过兼容通道自动合入主库并登记贡献归属（Commit \`${fallbackSha}\`）`
-    : `## ✅ 门禁全绿，已自动合入主库并登记贡献归属`;
+  const isRetractOnly = decision.claimedStories.length === 0 && decision.removedStories.length > 0;
+  const headline = isRetractOnly
+    ? usedFallback
+      ? `## ✅ 门禁校验通过，已通过兼容通道撤回译文并清除归属记录（Commit \`${fallbackSha}\`）`
+      : `## ✅ 门禁校验通过，已撤回译文并清除归属记录`
+    : usedFallback
+      ? `## ✅ 门禁全绿，已通过兼容通道自动合入主库并登记贡献归属（Commit \`${fallbackSha}\`）`
+      : `## ✅ 门禁全绿，已自动合入主库并登记贡献归属`;
   const fallbackNote = usedFallback
     ? `\n\n> 注：因你的个人 Fork 分支落后于近期工作流更新，门禁已自动改用安全兼容通道保留你的 GitHub 署名直接合入主库并关闭本 PR，贡献同样计入仓库 Contributors。`
     : '';
 
   const body =
     `${headline}\n\n` +
-    claimedList +
+    summaryLines +
     warnBlock +
     fallbackNote +
-    `\n\n感谢 @${prAuthorLogin} 的翻译贡献！合入后将自动计入本仓库 Contributors 留名。`;
+    (isRetractOnly
+      ? `\n\n已由 @${prAuthorLogin} 确认撤回；索引已同步刷新，该话已恢复为未译 / AI 参考状态。`
+      : `\n\n感谢 @${prAuthorLogin} 的翻译贡献！合入后将自动计入本仓库 Contributors 留名。`);
 
   await ghApi(`/repos/${OWNER}/${REPO}/issues/${prNumber}/comments`, {
     method: 'POST',
