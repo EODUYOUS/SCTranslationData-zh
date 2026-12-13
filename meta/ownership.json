@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T17:12:31.307Z",
+  "updatedAt": "2026-12-13T17:37:22.513Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -84755,72 +84755,72 @@
     "produce_events/3000100101.json": {
       "infoPath": "produce_events/3000100101.json",
       "storyId": "3000100101",
-      "filePath": "ai/story/produce_events/3000100101.csv",
-      "source": "ai",
-      "translator": "AI(deepseek-v4.1-flash)",
-      "ownerGithubId": null,
-      "ownerGithubLogin": null,
-      "updatedAt": "2026-12-01T07:54:30.723Z"
+      "filePath": "data/story/illumination STARS/A.X.E.8.編 (AXE8)/01_────……っ_3000100101.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-13T17:37:22.513Z"
     },
     "produce_events/3000100102.json": {
       "infoPath": "produce_events/3000100102.json",
       "storyId": "3000100102",
-      "filePath": "ai/story/produce_events/3000100102.csv",
-      "source": "ai",
-      "translator": "AI(deepseek-v4.1-flash)",
-      "ownerGithubId": null,
-      "ownerGithubLogin": null,
-      "updatedAt": "2026-12-01T07:54:30.723Z"
+      "filePath": "data/story/illumination STARS/A.X.E.8.編 (AXE8)/02_カメラ５秒前ー ４、３…………_3000100102.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-13T17:37:22.513Z"
     },
     "produce_events/3000100103.json": {
       "infoPath": "produce_events/3000100103.json",
       "storyId": "3000100103",
-      "filePath": "ai/story/produce_events/3000100103.csv",
-      "source": "ai",
-      "translator": "AI(deepseek-v4.1-flash)",
-      "ownerGithubId": null,
-      "ownerGithubLogin": null,
-      "updatedAt": "2026-12-01T07:54:30.723Z"
+      "filePath": "data/story/illumination STARS/A.X.E.8.編 (AXE8)/03_────えっ……_3000100103.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-13T17:37:22.513Z"
     },
     "produce_events/3000100104.json": {
       "infoPath": "produce_events/3000100104.json",
       "storyId": "3000100104",
-      "filePath": "ai/story/produce_events/3000100104.csv",
-      "source": "ai",
-      "translator": "AI(deepseek-v4.1-flash)",
-      "ownerGithubId": null,
-      "ownerGithubLogin": null,
-      "updatedAt": "2026-12-01T07:54:30.723Z"
+      "filePath": "data/story/illumination STARS/A.X.E.8.編 (AXE8)/04_では、この流れでいきますので、 本番よろしくお願いします_3000100104.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-13T17:37:22.513Z"
     },
     "produce_events/3000100105.json": {
       "infoPath": "produce_events/3000100105.json",
       "storyId": "3000100105",
-      "filePath": "ai/story/produce_events/3000100105.csv",
-      "source": "ai",
-      "translator": "AI(deepseek-v4.1-flash)",
-      "ownerGithubId": null,
-      "ownerGithubLogin": null,
-      "updatedAt": "2026-12-01T07:54:30.723Z"
+      "filePath": "data/story/illumination STARS/A.X.E.8.編 (AXE8)/05_真乃はあとどれくらいー？_3000100105.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-13T17:37:22.513Z"
     },
     "produce_events/3000100106.json": {
       "infoPath": "produce_events/3000100106.json",
       "storyId": "3000100106",
-      "filePath": "ai/story/produce_events/3000100106.csv",
-      "source": "ai",
-      "translator": "AI(deepseek-v4.1-flash)",
-      "ownerGithubId": null,
-      "ownerGithubLogin": null,
-      "updatedAt": "2026-12-01T07:54:30.723Z"
+      "filePath": "data/story/illumination STARS/A.X.E.8.編 (AXE8)/06_お泊まり、なんだか久々……っ_3000100106.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-13T17:37:22.513Z"
     },
     "produce_events/3000100107.json": {
       "infoPath": "produce_events/3000100107.json",
       "storyId": "3000100107",
-      "filePath": "ai/story/produce_events/3000100107.csv",
-      "source": "ai",
-      "translator": "AI(deepseek-v4.1-flash)",
-      "ownerGithubId": null,
-      "ownerGithubLogin": null,
-      "updatedAt": "2026-12-01T07:54:30.723Z"
+      "filePath": "data/story/illumination STARS/A.X.E.8.編 (AXE8)/07_おはようございます_3000100107.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-13T17:37:22.513Z"
     },
     "produce_events/3000300101.json": {
       "infoPath": "produce_events/3000300101.json",
