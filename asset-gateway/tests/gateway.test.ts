@@ -14,6 +14,7 @@ import {
   type ExecutionContextLike,
   type GatewayEnv,
   type R2BucketLike,
+  type R2ListResultLike,
   type R2ObjectBodyLike,
   type R2ObjectLike,
 } from '../src/index';
@@ -83,6 +84,40 @@ class MemoryR2Bucket implements R2BucketLike {
       customMetadata: options?.customMetadata,
     });
     return { size: bytes.byteLength, httpMetadata: options?.httpMetadata };
+  }
+
+  async list(options?: {
+    prefix?: string;
+    cursor?: string;
+    limit?: number;
+    delimiter?: string;
+  }): Promise<R2ListResultLike> {
+    const prefix = options?.prefix ?? '';
+    const delimiter = options?.delimiter;
+    const objects: Array<R2ObjectLike & { key: string }> = [];
+    const prefixes = new Set<string>();
+    for (const [key, item] of this.store.entries()) {
+      if (!key.startsWith(prefix)) continue;
+      const rest = key.slice(prefix.length);
+      if (delimiter) {
+        const idx = rest.indexOf(delimiter);
+        if (idx >= 0) {
+          prefixes.add(prefix + rest.slice(0, idx + delimiter.length));
+          continue;
+        }
+      }
+      objects.push({
+        key,
+        size: item.bytes.byteLength,
+        httpMetadata: item.httpMetadata,
+        customMetadata: item.customMetadata,
+      });
+    }
+    return {
+      objects,
+      truncated: false,
+      delimitedPrefixes: Array.from(prefixes),
+    };
   }
 }
 
@@ -279,5 +314,96 @@ describe('asset-gateway HTTP handler', () => {
     const catJson = (await catResp.json()) as { produceIdolEvents: Array<{ name: string }> };
     expect(catJson.produceIdolEvents).toHaveLength(1);
     expect(catJson.produceIdolEvents[0].name).toBe('【自采新卡】櫻木真乃');
+  });
+
+  it('lists archived S-card whisper voices in natural order and merges optional titles', async () => {
+    const bucket = new MemoryR2Bucket();
+    const env: GatewayEnv = {
+      ASSETS_BUCKET: bucket,
+      ADMIN_TOKEN: 'whisper-secret',
+      ALLOW_FALLBACK_ARCHIVE: 'false',
+    };
+    const { ctx } = makeCtx();
+    const m4aBytes = new Uint8Array([0x00, 0x00, 0x00, 0x20, 0x66, 0x74, 0x79, 0x70, 1, 2]);
+
+    for (const name of ['10.m4a', '2.m4a', '1.m4a']) {
+      const up = await handleGatewayRequest(
+        new Request(`https://assets.283-studio.org/api/upload/sounds/voice/whisper/2040120190/${name}`, {
+          method: 'PUT',
+          headers: { Authorization: 'Bearer whisper-secret', 'Content-Type': 'audio/mp4' },
+          body: m4aBytes,
+        }),
+        env,
+        ctx,
+      );
+      expect(up.status).toBe(200);
+    }
+
+    // Index returns archived supportIdolIds
+    const idxResp = await handleGatewayRequest(
+      new Request('https://assets.283-studio.org/api/whisper/index'),
+      env,
+      ctx,
+    );
+    expect(idxResp.status).toBe(200);
+    expect((await idxResp.json()) as { supportIdolIds: string[] }).toMatchObject({
+      ok: true,
+      count: 1,
+      supportIdolIds: ['2040120190'],
+    });
+
+    // Reject unauthenticated meta update
+    const badMeta = await handleGatewayRequest(
+      new Request('https://assets.283-studio.org/api/whisper/2040120190/meta', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ titles: { '1.m4a': 'トラック1' } }),
+      }),
+      env,
+      ctx,
+    );
+    expect(badMeta.status).toBe(401);
+
+    // Authenticated meta update succeeds
+    const okMeta = await handleGatewayRequest(
+      new Request('https://assets.283-studio.org/api/whisper/2040120190/meta', {
+        method: 'PUT',
+        headers: {
+          Authorization: 'Bearer whisper-secret',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ titles: { '1.m4a': '序章・ささやき' } }),
+      }),
+      env,
+      ctx,
+    );
+    expect(okMeta.status).toBe(200);
+
+    // List tracks naturally sorted: 1.m4a, 2.m4a, 10.m4a
+    const listResp = await handleGatewayRequest(
+      new Request('https://assets.283-studio.org/api/whisper/2040120190'),
+      env,
+      ctx,
+    );
+    expect(listResp.status).toBe(200);
+    const listJson = (await listResp.json()) as {
+      ok: boolean;
+      count: number;
+      totalBytes: number;
+      tracks: Array<{ filename: string; title: string; url: string }>;
+    };
+    expect(listJson.count).toBe(3);
+    expect(listJson.totalBytes).toBe(30);
+    expect(listJson.tracks.map((t) => t.filename)).toEqual(['1.m4a', '2.m4a', '10.m4a']);
+    expect(listJson.tracks[0].title).toBe('序章・ささやき');
+    expect(listJson.tracks[0].url).toBe('/assets/sounds/voice/whisper/2040120190/1.m4a');
+
+    // Invalid ID rejected
+    const badId = await handleGatewayRequest(
+      new Request('https://assets.283-studio.org/api/whisper/not-an-id'),
+      env,
+      ctx,
+    );
+    expect(badId.status).toBe(400);
   });
 });

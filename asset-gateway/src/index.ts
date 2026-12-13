@@ -33,6 +33,17 @@ export interface R2ObjectBodyLike extends R2ObjectLike {
   arrayBuffer(): Promise<ArrayBuffer>;
 }
 
+export interface R2ListedObjectLike extends R2ObjectLike {
+  key: string;
+}
+
+export interface R2ListResultLike {
+  objects: R2ListedObjectLike[];
+  truncated: boolean;
+  cursor?: string;
+  delimitedPrefixes?: string[];
+}
+
 export interface R2BucketLike {
   head(key: string): Promise<R2ObjectLike | null>;
   get(
@@ -47,6 +58,12 @@ export interface R2BucketLike {
       customMetadata?: Record<string, string>;
     },
   ): Promise<R2ObjectLike | null>;
+  list(options?: {
+    prefix?: string;
+    cursor?: string;
+    limit?: number;
+    delimiter?: string;
+  }): Promise<R2ListResultLike>;
 }
 
 export interface GatewayEnv {
@@ -66,7 +83,11 @@ export interface ExecutionContextLike {
 
 const OVERRIDES_KEY = 'meta/catalog-overrides.json';
 const BASE_CATALOG_KEY = 'meta/catalog-base.json';
-const DEFAULT_MAX_UPLOAD_BYTES = 50 * 1024 * 1024;
+const WHISPER_ASSET_PREFIX = 'assets/sounds/voice/whisper/';
+const WHISPER_META_PREFIX = 'meta/whisper/';
+const WHISPER_AUDIO_EXT_RE = /\.(?:m4a|mp3|ogg|wav)$/i;
+const SUPPORT_IDOL_ID_RE = /^\d{6,12}$/;
+const DEFAULT_MAX_UPLOAD_BYTES = 90 * 1024 * 1024;
 const DEFAULT_CATALOG_TTL_SEC = 1800;
 
 function corsHeaders(extra: Record<string, string> = {}): Headers {
@@ -431,6 +452,179 @@ async function handleCatalogUpsert(req: Request, env: GatewayEnv): Promise<Respo
   });
 }
 
+async function readWhisperTitleMeta(
+  bucket: R2BucketLike,
+  supportIdolId: string,
+): Promise<Record<string, string>> {
+  const obj = await bucket.get(`${WHISPER_META_PREFIX}${supportIdolId}.json`);
+  if (!obj) return {};
+  try {
+    const parsed = JSON.parse(await obj.text()) as { titles?: Record<string, unknown> };
+    const out: Record<string, string> = {};
+    if (parsed?.titles && typeof parsed.titles === 'object') {
+      for (const [k, v] of Object.entries(parsed.titles)) {
+        if (typeof v === 'string' && v.trim()) out[k] = v.trim();
+      }
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+async function handleWhisperIndex(env: GatewayEnv): Promise<Response> {
+  const idSet = new Set<string>();
+  let cursor: string | undefined;
+  let guard = 0;
+
+  while (guard < 20) {
+    guard += 1;
+    const page = await env.ASSETS_BUCKET.list({
+      prefix: WHISPER_ASSET_PREFIX,
+      delimiter: '/',
+      limit: 1000,
+      cursor,
+    });
+    for (const pref of page.delimitedPrefixes ?? []) {
+      const id = pref.slice(WHISPER_ASSET_PREFIX.length).replace(/\/+$/, '');
+      if (SUPPORT_IDOL_ID_RE.test(id)) idSet.add(id);
+    }
+    for (const obj of page.objects ?? []) {
+      const rest = obj.key.slice(WHISPER_ASSET_PREFIX.length);
+      const id = rest.split('/')[0];
+      if (SUPPORT_IDOL_ID_RE.test(id)) idSet.add(id);
+    }
+    if (!page.truncated || !page.cursor) break;
+    cursor = page.cursor;
+  }
+
+  const supportIdolIds = Array.from(idSet).sort((a, b) =>
+    a.localeCompare(b, undefined, { numeric: true }),
+  );
+  return jsonResponse(
+    {
+      ok: true,
+      count: supportIdolIds.length,
+      supportIdolIds,
+    },
+    200,
+    { 'Cache-Control': 'public, max-age=60' },
+  );
+}
+
+async function handleWhisperList(supportIdolId: string, env: GatewayEnv): Promise<Response> {
+  if (!SUPPORT_IDOL_ID_RE.test(supportIdolId)) {
+    return errorResponse(400, 'Invalid supportIdolId');
+  }
+  const prefix = `${WHISPER_ASSET_PREFIX}${supportIdolId}/`;
+  const [titleMeta, objects] = await Promise.all([
+    readWhisperTitleMeta(env.ASSETS_BUCKET, supportIdolId),
+    (async () => {
+      const all: R2ListedObjectLike[] = [];
+      let cursor: string | undefined;
+      let guard = 0;
+      while (guard < 20) {
+        guard += 1;
+        const page = await env.ASSETS_BUCKET.list({
+          prefix,
+          limit: 500,
+          cursor,
+        });
+        all.push(...(page.objects ?? []));
+        if (!page.truncated || !page.cursor) break;
+        cursor = page.cursor;
+      }
+      return all;
+    })(),
+  ]);
+
+  const tracks = objects
+    .map((obj) => {
+      const filename = obj.key.slice(prefix.length);
+      if (!filename || filename.includes('/') || !WHISPER_AUDIO_EXT_RE.test(filename)) {
+        return null;
+      }
+      const relPath = `sounds/voice/whisper/${supportIdolId}/${filename}`;
+      const encodedRel = relPath
+        .split('/')
+        .map((s) => encodeURIComponent(s))
+        .join('/');
+      return {
+        filename,
+        relPath,
+        url: `/assets/${encodedRel}`,
+        size: obj.size,
+        contentType: obj.httpMetadata?.contentType || guessContentType(relPath),
+        title: titleMeta[filename] || filename.replace(/\.[^.]+$/, ''),
+        uploadedAt: obj.uploaded instanceof Date ? obj.uploaded.toISOString() : undefined,
+      };
+    })
+    .filter((x): x is NonNullable<typeof x> => x !== null)
+    .sort((a, b) =>
+      a.filename.localeCompare(b.filename, undefined, { numeric: true, sensitivity: 'base' }),
+    );
+
+  const totalBytes = tracks.reduce((sum, t) => sum + t.size, 0);
+  return jsonResponse(
+    {
+      ok: true,
+      supportIdolId,
+      count: tracks.length,
+      totalBytes,
+      tracks,
+    },
+    200,
+    { 'Cache-Control': 'public, max-age=60' },
+  );
+}
+
+async function handleWhisperMetaUpsert(
+  req: Request,
+  supportIdolId: string,
+  env: GatewayEnv,
+): Promise<Response> {
+  if (!isValidBearerToken(req.headers.get('Authorization'), env.ADMIN_TOKEN)) {
+    return errorResponse(401, 'Unauthorized: invalid or missing Bearer token');
+  }
+  if (!SUPPORT_IDOL_ID_RE.test(supportIdolId)) {
+    return errorResponse(400, 'Invalid supportIdolId');
+  }
+  let body: { titles?: Record<string, unknown> };
+  try {
+    body = (await req.json()) as { titles?: Record<string, unknown> };
+  } catch {
+    return errorResponse(400, 'Invalid JSON body');
+  }
+  if (!body?.titles || typeof body.titles !== 'object') {
+    return errorResponse(400, 'Provide { titles: { "<filename>": "<title>" } }');
+  }
+
+  const existing = await readWhisperTitleMeta(env.ASSETS_BUCKET, supportIdolId);
+  let applied = 0;
+  for (const [k, v] of Object.entries(body.titles)) {
+    const cleanKey = k.trim();
+    if (!cleanKey || cleanKey.includes('/') || cleanKey.includes('\\')) continue;
+    if (typeof v === 'string' && v.trim()) {
+      existing[cleanKey] = v.trim();
+      applied += 1;
+    }
+  }
+  if (applied === 0) {
+    return errorResponse(400, 'No valid track titles provided');
+  }
+
+  const updatedAt = new Date().toISOString();
+  await env.ASSETS_BUCKET.put(
+    `${WHISPER_META_PREFIX}${supportIdolId}.json`,
+    JSON.stringify({ supportIdolId, updatedAt, titles: existing }, null, 2),
+    {
+      httpMetadata: { contentType: 'application/json; charset=utf-8' },
+      customMetadata: { updatedAt },
+    },
+  );
+  return jsonResponse({ ok: true, supportIdolId, applied, updatedAt });
+}
+
 export async function handleGatewayRequest(
   req: Request,
   env: GatewayEnv,
@@ -449,8 +643,24 @@ export async function handleGatewayRequest(
       service: 'sc-asset-gateway',
       domain: 'assets.283-studio.org',
       fallbackArchive: isFallbackEnabled(env),
-      version: '1.0.0',
+      version: '1.1.0',
     });
+  }
+
+  if (req.method === 'GET' && pathname === '/api/whisper/index') {
+    return handleWhisperIndex(env);
+  }
+
+  const whisperMatch = pathname.match(/^\/api\/whisper\/([^/]+)(\/meta)?$/);
+  if (whisperMatch) {
+    const supportIdolId = decodeURIComponent(whisperMatch[1]);
+    const isMeta = Boolean(whisperMatch[2]);
+    if (!isMeta && req.method === 'GET') {
+      return handleWhisperList(supportIdolId, env);
+    }
+    if (isMeta && req.method === 'PUT') {
+      return handleWhisperMetaUpsert(req, supportIdolId, env);
+    }
   }
 
   if (req.method === 'GET' && (pathname === '/catalog' || pathname === '/name')) {

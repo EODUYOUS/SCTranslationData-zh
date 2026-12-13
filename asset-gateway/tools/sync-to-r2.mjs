@@ -217,15 +217,31 @@ async function fetchFromSources(rel, sources) {
   throw new Error(errors.join(' | '));
 }
 
+function guessContentType(rel) {
+  const ext = path.posix.extname(rel).toLowerCase();
+  if (ext === '.json') return 'application/json; charset=utf-8';
+  if (ext === '.png') return 'image/png';
+  if (ext === '.jpg' || ext === '.jpeg') return 'image/jpeg';
+  if (ext === '.webp') return 'image/webp';
+  if (ext === '.m4a') return 'audio/mp4';
+  if (ext === '.mp3') return 'audio/mpeg';
+  if (ext === '.ogg') return 'audio/ogg';
+  if (ext === '.wav') return 'audio/wav';
+  if (ext === '.mp4') return 'video/mp4';
+  if (ext === '.atlas' || ext === '.txt' || ext === '.csv') return 'text/plain; charset=utf-8';
+  return 'application/octet-stream';
+}
+
 async function uploadToGateway(gateway, token, rel, bytes) {
   const url = `${gateway}/api/upload/${rel.split('/').map(encodeURIComponent).join('/')}`;
   const resp = await fetch(url, {
     method: 'PUT',
     headers: {
       Authorization: `Bearer ${token}`,
+      'Content-Type': guessContentType(rel),
     },
     body: bytes,
-    signal: AbortSignal.timeout(45_000),
+    signal: AbortSignal.timeout(120_000),
   });
   if (!resp.ok) {
     const text = await resp.text().catch(() => '');
