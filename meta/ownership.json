@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T09:24:44.599Z",
+  "updatedAt": "2026-12-15T09:28:53.439Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -85205,12 +85205,12 @@
     "produce_events/300202501.json": {
       "infoPath": "produce_events/300202501.json",
       "storyId": "300202501",
-      "filePath": "ai/story/produce_events/300202501.csv",
-      "source": "ai",
-      "translator": "AI(deepseek-v4.1-flash)",
-      "ownerGithubId": null,
-      "ownerGithubLogin": null,
-      "updatedAt": "2026-12-01T07:54:30.723Z"
+      "filePath": "data/story/八宮めぐる/【天に寂寥】風野灯織/01_────ねぇねぇ、見て！ この看板！_300202501.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-15T09:28:53.439Z"
     },
     "produce_events/300202502.json": {
       "infoPath": "produce_events/300202502.json",
