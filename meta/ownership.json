@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T17:37:22.513Z",
+  "updatedAt": "2026-12-15T09:24:44.599Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -85395,22 +85395,22 @@
     "produce_events/300302901.json": {
       "infoPath": "produce_events/300302901.json",
       "storyId": "300302901",
-      "filePath": "ai/story/produce_events/300302901.csv",
-      "source": "ai",
-      "translator": "AI(deepseek-v4.1-flash)",
-      "ownerGithubId": null,
-      "ownerGithubLogin": null,
-      "updatedAt": "2026-12-01T07:54:30.723Z"
+      "filePath": "data/story/八宮めぐる/【向こう側の君へ】八宮めぐる/01_──それで、こっちが ふたりが出演するCMの資料_300302901.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-15T09:24:44.599Z"
     },
     "produce_events/300302902.json": {
       "infoPath": "produce_events/300302902.json",
       "storyId": "300302902",
-      "filePath": "ai/story/produce_events/300302902.csv",
-      "source": "ai",
-      "translator": "AI(deepseek-v4.1-flash)",
-      "ownerGithubId": null,
-      "ownerGithubLogin": null,
-      "updatedAt": "2026-12-01T07:54:30.723Z"
+      "filePath": "data/story/八宮めぐる/【向こう側の君へ】八宮めぐる/02_んん？ ねぇねぇ灯織 この絵の説明に書いてある、テンペラって知ってる？_300302902.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-15T09:24:44.599Z"
     },
     "produce_events/300303001.json": {
       "infoPath": "produce_events/300303001.json",
