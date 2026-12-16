@@ -1,8 +1,8 @@
 {
   "repo": "Yiyiko/SCTranslationData-zh",
   "version": "1.0.0",
-  "generatedAt": "2026-12-15T15:13:18.361Z",
-  "commit": "9a76c4bf",
+  "generatedAt": "2026-12-16T04:06:52.386Z",
+  "commit": "65766255",
   "stats": {
     "totalStories": 11124,
     "humanFull": 4910,
@@ -15,7 +15,7 @@
   "files": {
     "catalogStatus": {
       "path": "meta/catalog-status.json",
-      "sha256": "c3d90ef3116e70bf",
+      "sha256": "b2defa14c37bc35e",
       "bytes": 13189000
     },
     "ownership": {
