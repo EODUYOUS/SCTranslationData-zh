@@ -1,10 +1,10 @@
-name: Sync New Cards & Stories from R2 Gateway (11:30, 15:20 & 21:30 CST)
+name: Sync New Cards & Stories from R2 Gateway (11:30, 14:20 & 21:30 CST)
 
 on:
   schedule:
-    # Daily at 03:30 UTC (11:30 CST), 07:20 UTC (15:20 CST, post-maintenance), & 13:30 UTC (21:30 CST)
+    # Daily at 03:30 UTC (11:30 CST), 06:20 UTC (14:20 CST / 15:20 JST, post-maintenance), & 13:30 UTC (21:30 CST)
     - cron: '30 3 * * *'
-    - cron: '20 7 * * *'
+    - cron: '20 6 * * *'
     - cron: '30 13 * * *'
   push:
     branches:
