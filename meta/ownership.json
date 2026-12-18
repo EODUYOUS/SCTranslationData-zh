@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T13:37:14.845Z",
+  "updatedAt": "2026-12-18T13:43:02.662Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -109731,6 +109731,26 @@
       "ownerGithubId": 160440300,
       "ownerGithubLogin": "Hinailgn",
       "updatedAt": "2026-12-18T13:37:14.845Z"
+    },
+    "special_communications/490290048.json": {
+      "infoPath": "special_communications/490290048.json",
+      "storyId": "490290048",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/48_…………_490290048.csv",
+      "source": "human",
+      "translator": "_Aketa",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-18T13:43:02.662Z"
+    },
+    "special_communications/490290049.json": {
+      "infoPath": "special_communications/490290049.json",
+      "storyId": "490290049",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/49_……これ、 クレンジングオイルです？_490290049.csv",
+      "source": "human",
+      "translator": "_Aketa",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-18T13:43:02.662Z"
     }
   }
 }
