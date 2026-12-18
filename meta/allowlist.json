@@ -1,7 +1,7 @@
 {
   "version": 1,
   "mode": "strict",
-  "updatedAt": "2026-12-09T13:56:59.497Z",
+  "updatedAt": "2026-12-18T17:13:37.192Z",
   "admins": [
     {
       "id": 361829602,
@@ -39,6 +39,15 @@
       "note": "Approved via Issue #17",
       "enabled": true,
       "addedAt": "2026-12-09T13:56:59.497Z",
+      "addedBy": "Yiyiko"
+    },
+    {
+      "id": 186064048,
+      "login": "EODUYOUS",
+      "displayName": "晴山",
+      "note": "Approved via Issue #30",
+      "enabled": true,
+      "addedAt": "2026-12-18T17:13:37.192Z",
       "addedBy": "Yiyiko"
     }
   ]
