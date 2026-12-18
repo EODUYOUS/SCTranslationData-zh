@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T13:43:02.662Z",
+  "updatedAt": "2026-12-18T18:07:46.779Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -109751,6 +109751,126 @@
       "ownerGithubId": 160440300,
       "ownerGithubLogin": "Hinailgn",
       "updatedAt": "2026-12-18T13:43:02.662Z"
+    },
+    "special_communications/490290014.json": {
+      "infoPath": "special_communications/490290014.json",
+      "storyId": "490290014",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/14_結華、上着から何か落ちたような…… あ、鍵か？_490290014.csv",
+      "source": "human",
+      "translator": "晴山",
+      "ownerGithubId": 186064048,
+      "ownerGithubLogin": "EODUYOUS",
+      "updatedAt": "2026-12-18T18:07:46.779Z"
+    },
+    "special_communications/490290015.json": {
+      "infoPath": "special_communications/490290015.json",
+      "storyId": "490290015",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/15_Ｐたん♪_490290015.csv",
+      "source": "human",
+      "translator": "晴山",
+      "ownerGithubId": 186064048,
+      "ownerGithubLogin": "EODUYOUS",
+      "updatedAt": "2026-12-18T18:07:46.779Z"
+    },
+    "special_communications/490290016.json": {
+      "infoPath": "special_communications/490290016.json",
+      "storyId": "490290016",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/16_プロデューサーさん…… これを……_490290016.csv",
+      "source": "human",
+      "translator": "晴山",
+      "ownerGithubId": 186064048,
+      "ownerGithubLogin": "EODUYOUS",
+      "updatedAt": "2026-12-18T18:07:46.779Z"
+    },
+    "special_communications/490290017.json": {
+      "infoPath": "special_communications/490290017.json",
+      "storyId": "490290017",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/17_しん……しん……_490290017.csv",
+      "source": "human",
+      "translator": "晴山",
+      "ownerGithubId": 186064048,
+      "ownerGithubLogin": "EODUYOUS",
+      "updatedAt": "2026-12-18T18:07:46.779Z"
+    },
+    "special_communications/490290018.json": {
+      "infoPath": "special_communications/490290018.json",
+      "storyId": "490290018",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/18_（ご両親にはヒアリング済、まおちゃんにも話を 聞くことができたから、学校で流行ってる_490290018.csv",
+      "source": "human",
+      "translator": "晴山",
+      "ownerGithubId": 186064048,
+      "ownerGithubLogin": "EODUYOUS",
+      "updatedAt": "2026-12-18T18:07:46.779Z"
+    },
+    "special_communications/490290019.json": {
+      "infoPath": "special_communications/490290019.json",
+      "storyId": "490290019",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/19_プロデューサーさんプロデューサーさん！_490290019.csv",
+      "source": "human",
+      "translator": "晴山",
+      "ownerGithubId": 186064048,
+      "ownerGithubLogin": "EODUYOUS",
+      "updatedAt": "2026-12-18T18:07:46.779Z"
+    },
+    "special_communications/490290020.json": {
+      "infoPath": "special_communications/490290020.json",
+      "storyId": "490290020",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/20_クリスマスシーズンのチョコも力作揃いで──！_490290020.csv",
+      "source": "human",
+      "translator": "晴山",
+      "ownerGithubId": 186064048,
+      "ownerGithubLogin": "EODUYOUS",
+      "updatedAt": "2026-12-18T18:07:46.779Z"
+    },
+    "special_communications/490290021.json": {
+      "infoPath": "special_communications/490290021.json",
+      "storyId": "490290021",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/21_メリークリスマス！ ──これ、受け取ってくれ_490290021.csv",
+      "source": "human",
+      "translator": "晴山",
+      "ownerGithubId": 186064048,
+      "ownerGithubLogin": "EODUYOUS",
+      "updatedAt": "2026-12-18T18:07:46.779Z"
+    },
+    "special_communications/490290022.json": {
+      "infoPath": "special_communications/490290022.json",
+      "storyId": "490290022",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/22_──あのさ、 プロデューサーってどんな感じのドライヤー使ってる？_490290022.csv",
+      "source": "human",
+      "translator": "晴山",
+      "ownerGithubId": 186064048,
+      "ownerGithubLogin": "EODUYOUS",
+      "updatedAt": "2026-12-18T18:07:46.779Z"
+    },
+    "special_communications/490290023.json": {
+      "infoPath": "special_communications/490290023.json",
+      "storyId": "490290023",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/23_──わ、ヘアブラシだ……！_490290023.csv",
+      "source": "human",
+      "translator": "晴山",
+      "ownerGithubId": 186064048,
+      "ownerGithubLogin": "EODUYOUS",
+      "updatedAt": "2026-12-18T18:07:46.779Z"
+    },
+    "special_communications/490290026.json": {
+      "infoPath": "special_communications/490290026.json",
+      "storyId": "490290026",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/26_──……_490290026.csv",
+      "source": "human",
+      "translator": "晴山",
+      "ownerGithubId": 186064048,
+      "ownerGithubLogin": "EODUYOUS",
+      "updatedAt": "2026-12-18T18:07:46.779Z"
+    },
+    "special_communications/490290027.json": {
+      "infoPath": "special_communications/490290027.json",
+      "storyId": "490290027",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/27_──……ふふ……っ_490290027.csv",
+      "source": "human",
+      "translator": "晴山",
+      "ownerGithubId": 186064048,
+      "ownerGithubLogin": "EODUYOUS",
+      "updatedAt": "2026-12-18T18:07:46.779Z"
     }
   }
 }
