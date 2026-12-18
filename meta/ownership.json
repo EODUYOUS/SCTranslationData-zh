@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T07:58:35.995Z",
+  "updatedAt": "2026-12-18T13:37:14.845Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -109711,6 +109711,26 @@
       "ownerGithubId": 105036311,
       "ownerGithubLogin": "minakaze-0722",
       "updatedAt": "2026-12-18T07:58:35.995Z"
+    },
+    "special_communications/490290050.json": {
+      "infoPath": "special_communications/490290050.json",
+      "storyId": "490290050",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/50_（美琴のプレゼント、ちょっと難しいんだよな…… あまり物欲があるタイプでもないし……_490290050.csv",
+      "source": "human",
+      "translator": "_Aketa",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-18T13:37:14.845Z"
+    },
+    "special_communications/490290051.json": {
+      "infoPath": "special_communications/490290051.json",
+      "storyId": "490290051",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/51_…………────_490290051.csv",
+      "source": "human",
+      "translator": "_Aketa",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-18T13:37:14.845Z"
     }
   }
 }
