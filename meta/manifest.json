@@ -1,13 +1,13 @@
 {
   "repo": "Yiyiko/SCTranslationData-zh",
   "version": "1.0.0",
-  "generatedAt": "2026-12-18T07:20:50.587Z",
-  "commit": "b2097380",
+  "generatedAt": "2026-12-18T07:58:37.034Z",
+  "commit": "1472ca0a",
   "stats": {
     "totalStories": 11142,
-    "humanFull": 4910,
+    "humanFull": 4913,
     "humanPartial": 724,
-    "aiOnly": 5508,
+    "aiOnly": 5505,
     "untranslated": 0,
     "withTemplate": 11142,
     "totalChapters": 3342
@@ -15,13 +15,13 @@
   "files": {
     "catalogStatus": {
       "path": "meta/catalog-status.json",
-      "sha256": "8f854796f1027a0b",
-      "bytes": 13213769
+      "sha256": "4b8fce9a3f6a6b46",
+      "bytes": 13214069
     },
     "ownership": {
       "path": "meta/ownership.json",
-      "sha256": "595ca64170a04100",
-      "bytes": 4463744
+      "sha256": "8ea07f0d4dcb25f4",
+      "bytes": 4465027
     },
     "allowlist": {
       "path": "meta/allowlist.json",

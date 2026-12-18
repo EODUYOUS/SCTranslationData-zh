@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T09:28:53.439Z",
+  "updatedAt": "2026-12-18T07:58:35.995Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -109681,6 +109681,36 @@
       "ownerGithubId": 105036311,
       "ownerGithubLogin": "minakaze-0722",
       "updatedAt": "2026-12-12T17:12:31.307Z"
+    },
+    "produce_events/202301601.json": {
+      "infoPath": "produce_events/202301601.json",
+      "storyId": "202301601",
+      "filePath": "data/story/市川雛菜/【who are u？】市川雛菜/01_第1話-U don't know me_202301601.csv",
+      "source": "human",
+      "translator": "クモユキ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-18T07:58:35.995Z"
+    },
+    "produce_events/202301602.json": {
+      "infoPath": "produce_events/202301602.json",
+      "storyId": "202301602",
+      "filePath": "data/story/市川雛菜/【who are u？】市川雛菜/02_第2話-I want 2 know_202301602.csv",
+      "source": "human",
+      "translator": "クモユキ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-18T07:58:35.995Z"
+    },
+    "produce_events/202301611.json": {
+      "infoPath": "produce_events/202301611.json",
+      "storyId": "202301611",
+      "filePath": "data/story/市川雛菜/【who are u？】市川雛菜/11_第3話-I can feel y♡u_202301611.csv",
+      "source": "human",
+      "translator": "クモユキ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-18T07:58:35.995Z"
     }
   }
 }
